@@ -2378,11 +2378,11 @@ paths:
                         type: integer
                 -   name: created
                     in: query
-                    description: Constant specifying time filtering (see Value lists > Time filter constants), defaults to 6
-                    # TODO(xseman): back to `allOf: [$ref]` with `default: 6` once xseman/openapi-generator
-                    # copies IsEnumRef to query parameters (parser/parameter.go); until then the client drops `created`.
+                    description: Constant specifying time filtering (see Value lists > Time filter constants)
                     schema:
-                        $ref: "#/components/schemas/TimeFilterConstant"
+                        allOf:
+                            -   $ref: '#/components/schemas/TimeFilterConstant'
+                        default: 6
                 -   name: created_since
                     in: query
                     description: Creation date since (requires `created:3`)
