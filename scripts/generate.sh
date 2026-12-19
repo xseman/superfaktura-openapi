@@ -44,5 +44,5 @@ rm -rf "${OUTPUT}"
 
 if [ "${TYPECHECK:-0}" = "1" ] && [ "${TEMPLATE}" = "typescript-fetch" ]; then
 	echo "==> typecheck generated client"
-	(cd "${OUTPUT}" && npx -y -p typescript@5 tsc --noEmit -p tsconfig.json)
+	(cd "${OUTPUT}" && npx -y -p typescript@7.1.2 tsc --noEmit -p tsconfig.json)
 fi
